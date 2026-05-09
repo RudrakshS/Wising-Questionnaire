@@ -1,0 +1,18 @@
+{
+  "name": "wising-e2e-tests",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "test:layer0": "playwright test e2e_layer0_wizard",
+    "test:india": "playwright test e2e_india_residency",
+    "test:gates": "playwright test e2e_gate_visibility",
+    "test:us": "playwright test e2e_us_residency",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.44.0"
+  }
+}

@@ -1,0 +1,182 @@
+{
+  "_doc": "Canonical test personas for Wising Tax Engine. Used across all test tiers.",
+  "_version": "1.0",
+
+  "personas": [
+    {
+      "id": "nri_software_engineer",
+      "description": "US-based NRI: Indian citizen, Green Card, works in US, has India NRO interest",
+      "layer0_inputs": {
+        "is_indian_citizen": true,
+        "india_days": 45,
+        "has_india_source_income_or_assets": true,
+        "is_us_citizen": false,
+        "has_green_card": true,
+        "was_in_us_this_year": true,
+        "us_days": 220,
+        "has_us_source_income_or_assets": true,
+        "liable_to_tax_in_another_country": true,
+        "left_india_for_employment_this_year": false
+      },
+      "expected_outcomes": {
+        "jurisdiction": "dual",
+        "india_flag": true,
+        "us_flag": true,
+        "india_lock": "NR",
+        "us_lock": "RESIDENT_ALIEN"
+      }
+    },
+
+    {
+      "id": "returning_nri",
+      "description": "Returning NRI: Indian citizen, 190 days in India, NR for 9+ of last 10 years",
+      "layer0_inputs": {
+        "is_indian_citizen": true,
+        "india_days": 190,
+        "has_india_source_income_or_assets": true,
+        "is_us_citizen": false,
+        "has_green_card": false,
+        "was_in_us_this_year": false,
+        "has_us_source_income_or_assets": false
+      },
+      "expected_outcomes": {
+        "jurisdiction": "india_only",
+        "india_flag": true,
+        "us_flag": false,
+        "india_lock": "RNOR"
+      }
+    },
+
+    {
+      "id": "usc_india_property",
+      "description": "US citizen with OCI card and Indian rental property",
+      "layer0_inputs": {
+        "is_indian_citizen": false,
+        "is_pio_or_oci": true,
+        "india_days": 30,
+        "has_india_source_income_or_assets": true,
+        "is_us_citizen": true,
+        "was_in_us_this_year": true,
+        "us_days": 280,
+        "has_us_source_income_or_assets": true
+      },
+      "expected_outcomes": {
+        "jurisdiction": "dual",
+        "india_flag": true,
+        "us_flag": true,
+        "india_lock": "NR",
+        "us_lock": "US_CITIZEN"
+      }
+    },
+
+    {
+      "id": "foreign_investor",
+      "description": "Non-Indian, non-PIO, zero India days, but has NRO interest from Indian property",
+      "layer0_inputs": {
+        "is_indian_citizen": false,
+        "is_pio_or_oci": false,
+        "india_days": 0,
+        "has_india_source_income_or_assets": true,
+        "is_us_citizen": false,
+        "has_green_card": false,
+        "was_in_us_this_year": false,
+        "has_us_source_income_or_assets": false
+      },
+      "expected_outcomes": {
+        "jurisdiction": "india_only",
+        "india_flag": true,
+        "us_flag": false,
+        "india_lock": "NR"
+      }
+    },
+
+    {
+      "id": "f1_student",
+      "description": "Indian citizen on F-1 visa, 120 India days, 200 US days (exempt)",
+      "layer0_inputs": {
+        "is_indian_citizen": true,
+        "india_days": 120,
+        "has_india_source_income_or_assets": true,
+        "is_us_citizen": false,
+        "has_green_card": false,
+        "was_in_us_this_year": true,
+        "us_days": 200,
+        "has_us_source_income_or_assets": true
+      },
+      "expected_outcomes": {
+        "jurisdiction": "dual",
+        "india_flag": true,
+        "us_flag": true,
+        "india_lock": "NR",
+        "us_lock": "NON_RESIDENT_ALIEN"
+      },
+      "notes": "F-1 exempt days excluded from SPT → NRA despite 200 US days"
+    },
+
+    {
+      "id": "uae_deemed_resident",
+      "description": "Indian citizen in UAE (no personal tax), 30 India days, 20L India income",
+      "layer0_inputs": {
+        "is_indian_citizen": true,
+        "india_days": 30,
+        "has_india_source_income_or_assets": true,
+        "is_us_citizen": false,
+        "has_green_card": false,
+        "was_in_us_this_year": false,
+        "has_us_source_income_or_assets": false,
+        "liable_to_tax_in_another_country": false
+      },
+      "expected_outcomes": {
+        "jurisdiction": "india_only",
+        "india_flag": true,
+        "us_flag": false,
+        "india_lock": "RNOR"
+      },
+      "notes": "UAE has no personal income tax → liable_to_tax=false → deemed resident path open → RNOR (not NR)"
+    },
+
+    {
+      "id": "zero_exposure",
+      "description": "Foreign national with absolutely no India or US connection",
+      "layer0_inputs": {
+        "is_indian_citizen": false,
+        "is_pio_or_oci": false,
+        "india_days": 0,
+        "has_india_source_income_or_assets": false,
+        "is_us_citizen": false,
+        "has_green_card": false,
+        "was_in_us_this_year": false,
+        "has_us_source_income_or_assets": false
+      },
+      "expected_outcomes": {
+        "jurisdiction": "none",
+        "india_flag": false,
+        "us_flag": false
+      },
+      "notes": "Routes to 'none' → CA manual review"
+    },
+
+    {
+      "id": "green_card_surrendered",
+      "description": "Former GC holder who filed I-407 mid-year, 100 US days",
+      "layer0_inputs": {
+        "is_indian_citizen": true,
+        "india_days": 200,
+        "has_india_source_income_or_assets": true,
+        "is_us_citizen": false,
+        "has_green_card": true,
+        "was_in_us_this_year": true,
+        "us_days": 100,
+        "has_us_source_income_or_assets": true
+      },
+      "expected_outcomes": {
+        "jurisdiction": "dual",
+        "india_flag": true,
+        "us_flag": true,
+        "india_lock": "ROR",
+        "us_lock": "DUAL_STATUS"
+      },
+      "notes": "GC surrendered mid-year → dual status for US; 200 days in India → ROR"
+    }
+  ]
+}
