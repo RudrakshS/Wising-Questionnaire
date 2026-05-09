@@ -16,7 +16,26 @@ wising_frontend/   → Next.js 14 (App Router) — deploy to Vercel
 wising_backend/    → FastAPI + asyncpg — deploy to Railway
                      PostgreSQL 17 — hosted on Railway or Neon
 test_inputs/       → JSON test fixtures for residency scenarios
+docs/              → Document Governance & Interdependency Matrix
 ```
+
+---
+
+## Document Governance
+
+The project follows a **Component-Based Versioning** strategy. Each core asset (Layer 0, Layer 1, Schema) tracks its own "Source of Truth" version, managed through the **Dependency Matrix**.
+
+- **Protocol**: See [GOVERNANCE.md](docs/GOVERNANCE.md)
+- **Matrix**: See [DEPENDENCY_MATRIX.json](docs/DEPENDENCY_MATRIX.json)
+- **Versioning**:
+  - Layer 0: `v4.0.0`
+  - Layer 1 IN: `v5.1.0`
+  - Layer 1 US: `v2.0.0`
+  - Schema: `v5.3.0`
+
+> [!IMPORTANT]
+> When updating a "Senior Truth" document (e.g., Layer 0), you **must** update all downstream assets (Schema, Seeds, Tests) in the same PR as per the matrix.
+
 
 ---
 
