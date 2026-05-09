@@ -1,0 +1,35 @@
+{
+  "project": "Wising Tax Engine",
+  "last_updated": "2026-05-09",
+  "dependencies": [
+    {
+      "source": "specs/layer0_residency_final.jsonc",
+      "targets": [
+        "specs/WISING_SCHEMA_SPEC_v5_3_UNABRIDGED.md",
+        "wising_backend/seeds/seed_registry.py",
+        "wising_backend/seeds/layer0_residency_final.jsonc",
+        "e2e/tests/e2e_gate_visibility.spec.ts"
+      ],
+      "description": "Layer 0 changes impact jurisdiction routing, field definitions, and E2E gate tests."
+    },
+    {
+      "source": "specs/layer1_india_v5_1_final.jsonc",
+      "targets": [
+        "specs/WISING_SCHEMA_SPEC_v5_3_UNABRIDGED.md",
+        "test_inputs/",
+        "wising_backend/app/models/india_residency.py",
+        "e2e/tests/e2e_india_residency.spec.ts"
+      ],
+      "description": "Layer 1 India changes impact residency engine, test fixtures, and validation logic."
+    },
+    {
+      "source": "specs/WISING_SCHEMA_SPEC_v5_3_UNABRIDGED.md",
+      "targets": [
+        "wising_backend/",
+        "wising_frontend/",
+        "docs/CHANGELOG.md"
+      ],
+      "description": "The Schema is the master type-definition; changes require sync across full stack."
+    }
+  ]
+}
