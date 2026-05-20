@@ -30,13 +30,12 @@ async function fillLayer0Dual(page, opts: {
   const { isUsCitizen = false, hasGreenCard = true, usDays = 220 } = opts;
 
   await page.goto('/');
-  await page.waitForSelector('[data-testid="wizard-shell"], .wizard-shell, form', {
-    timeout: 15000,
-  });
+  await page.locator('#btn-start-session').click().catch(() => {});
+  await page.waitForSelector('[data-testid="wizard-shell"]');
 
   // Q1: Indian citizen = Yes
-  await page.getByRole('button', { name: 'Yes' }).first().click();
-  await page.waitForTimeout(400);
+  await page.locator('#is_indian_citizen-yes').click();
+  await page.waitForTimeout(800);
   await nextBtn(page).click().catch(() => {});
   await page.waitForTimeout(400);
 
@@ -180,5 +179,41 @@ test.describe('US Residency — Section Gating', () => {
     // May or may not be visible depending on wizard flow, but the residency section should be active
     const residencySection = page.locator('text=/residency|Substantial Presence/i');
     await expect(residencySection.first()).toBeVisible({ timeout: 10000 });
+  });
+
+  test('SPT weighted formula results in RA lock (Resident Alien)', async ({ page }) => {
+    // Fill Layer 0: 120 days in current year (not enough on its own)
+    await fillLayer0Dual(page, { isUsCitizen: false, hasGreenCard: false, usDays: 120 });
+
+    await page.waitForTimeout(2000);
+
+    // In Layer 1: Fill prior year days to trigger SPT >= 183
+    // 120 (CY) + 1/3 * 180 (PY-1) + 1/6 * 120 (PY-2) = 120 + 60 + 20 = 200 days
+    const py1Input = page.locator('input[name*="us_days_last_year"], [data-field*="us_days_last_year"] input').first();
+    if (await py1Input.count() > 0) {
+        await py1Input.fill('180');
+        await py1Input.press('Tab');
+        await page.waitForTimeout(400);
+        
+        const py2Input = page.locator('input[name*="us_days_2_years_ago"], [data-field*="us_days_2_years_ago"] input').first();
+        await py2Input.fill('120');
+        await py2Input.press('Tab');
+        await page.waitForTimeout(400);
+    }
+
+    // Should result in Resident Alien (RA)
+    const raLock = page.locator('text=/RESIDENT.?ALIEN|Resident Alien/i');
+    await expect(raLock.first()).toBeVisible({ timeout: 10000 });
+  });
+
+  test('FEIE section visible for Resident Alien (RA)', async ({ page }) => {
+    // Create a flow that results in RA
+    await fillLayer0Dual(page, { isUsCitizen: false, hasGreenCard: true });
+
+    await page.waitForTimeout(2000);
+
+    // FEIE (Foreign Earned Income Exclusion) should be visible for RA
+    const feieSection = page.locator('text=/Foreign Earned Income Exclusion|FEIE|Form 2555/i');
+    await expect(feieSection.first()).toBeVisible({ timeout: 10000 });
   });
 });

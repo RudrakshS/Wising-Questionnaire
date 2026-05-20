@@ -3,9 +3,9 @@
 -- Run `python seed_registry.py` to regenerate.
 --
 -- Source file checksums:
---   layer0: ae04908e9790d7baf098d8a43f71dbcf1cea3d1374ac4c740932652736b2c9e2
---   layer1_india: 54a8a2b017f9542e2b8f5eccec28cd036b98a29b0d41f21e66d8b7b57d40beb3
---   layer1_us: a6cc2d69c6c181f11eff16c75ed7a013c2c6fc6cfa8fc6f1d2a479391c8a0d3b
+--   layer0: 4edcd8477a45b93e1687347e8dae8351bc2d81a054945ac0a578f687b4f1c670
+--   layer1_india: d5f0901fe63d9e3cdf439ec8f4187f1484fa44dc600b81d62e131716b3d609c6
+--   layer1_us: 60130411410cbd53925589d0011797519e4dba26dad60eb9443bca5b381034ff
 --
 -- Total fields: 656
 -- ══════════════════════════════════════════════════════════════
@@ -21,7 +21,7 @@ BEGIN;
 -- SCHEMA: LAYER0
 -- ════════════════════════════════════════════════════════════
 
--- ── Section: jurisdiction_router (order=10) ──
+-- ── Section: jurisdiction_router (order=5) ──
 INSERT INTO field_registry
   (field_path, schema_name, section, classification,
    friendly_label, input_type, enum_values, enabled_if,
@@ -38,7 +38,7 @@ VALUES (
   NULL,
   NULL,
   1,
-  10
+  5
 )
 ON CONFLICT (field_path) DO UPDATE SET
   schema_name    = EXCLUDED.schema_name,
@@ -69,7 +69,7 @@ VALUES (
   NULL,
   NULL,
   2,
-  10
+  5
 )
 ON CONFLICT (field_path) DO UPDATE SET
   schema_name    = EXCLUDED.schema_name,
@@ -100,7 +100,7 @@ VALUES (
   NULL,
   NULL,
   3,
-  10
+  5
 )
 ON CONFLICT (field_path) DO UPDATE SET
   schema_name    = EXCLUDED.schema_name,
@@ -131,7 +131,7 @@ VALUES (
   NULL,
   NULL,
   4,
-  10
+  5
 )
 ON CONFLICT (field_path) DO UPDATE SET
   schema_name    = EXCLUDED.schema_name,
@@ -162,7 +162,7 @@ VALUES (
   NULL,
   NULL,
   5,
-  10
+  5
 )
 ON CONFLICT (field_path) DO UPDATE SET
   schema_name    = EXCLUDED.schema_name,
@@ -193,7 +193,7 @@ VALUES (
   NULL,
   NULL,
   6,
-  10
+  5
 )
 ON CONFLICT (field_path) DO UPDATE SET
   schema_name    = EXCLUDED.schema_name,
@@ -224,7 +224,7 @@ VALUES (
   NULL,
   NULL,
   7,
-  10
+  5
 )
 ON CONFLICT (field_path) DO UPDATE SET
   schema_name    = EXCLUDED.schema_name,
@@ -255,7 +255,7 @@ VALUES (
   NULL,
   NULL,
   8,
-  10
+  5
 )
 ON CONFLICT (field_path) DO UPDATE SET
   schema_name    = EXCLUDED.schema_name,
@@ -286,7 +286,7 @@ VALUES (
   NULL,
   NULL,
   9,
-  10
+  5
 )
 ON CONFLICT (field_path) DO UPDATE SET
   schema_name    = EXCLUDED.schema_name,
@@ -317,7 +317,7 @@ VALUES (
   NULL,
   NULL,
   10,
-  10
+  5
 )
 ON CONFLICT (field_path) DO UPDATE SET
   schema_name    = EXCLUDED.schema_name,
@@ -348,7 +348,7 @@ VALUES (
   NULL,
   NULL,
   11,
-  10
+  5
 )
 ON CONFLICT (field_path) DO UPDATE SET
   schema_name    = EXCLUDED.schema_name,
@@ -379,7 +379,7 @@ VALUES (
   NULL,
   NULL,
   12,
-  10
+  5
 )
 ON CONFLICT (field_path) DO UPDATE SET
   schema_name    = EXCLUDED.schema_name,
@@ -410,7 +410,7 @@ VALUES (
   NULL,
   NULL,
   13,
-  10
+  5
 )
 ON CONFLICT (field_path) DO UPDATE SET
   schema_name    = EXCLUDED.schema_name,
@@ -441,7 +441,7 @@ VALUES (
   NULL,
   NULL,
   14,
-  10
+  5
 )
 ON CONFLICT (field_path) DO UPDATE SET
   schema_name    = EXCLUDED.schema_name,

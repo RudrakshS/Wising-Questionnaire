@@ -253,7 +253,7 @@ export function WizardShell({ session }: Props) {
   const activeSectionKey = currentField ? `${currentField.schema_name}::${currentField.section}` : "";
 
   return (
-    <div className="app-shell">
+    <div className="app-shell" data-testid="wizard-shell">
       {/* Top bar */}
       <div className="topbar">
         <div className="topbar-left">

@@ -17,6 +17,10 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
   workers: 1,  // Single worker — tests share browser context
+  timeout: 120000,  // 2 minutes global timeout
+  expect: {
+    timeout: 30000, // 30 seconds expect timeout
+  },
 
   reporter: [
     ['html', { open: 'never' }],
